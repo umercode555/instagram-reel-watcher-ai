@@ -1,0 +1,10 @@
+# Run the whole backend on your own PC / VPS:   docker compose up -d --build
+services:
+  companion:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    restart: unless-stopped
+    ports: ["8787:8787"]
+    env_file: backend/.env
+    volumes: ["companion-data:/data"]
+volumes:
+  companion-data:

@@ -1,0 +1,1 @@
+navigator.mediaDevices.getUserMedia({ audio: true }).then(s => { s.getTracks().forEach(t => t.stop()); document.getElementById('t').textContent = 'Microphone allowed. You can close this tab and tap the mic again.'; }).catch(() => { document.getElementById('t').textContent = 'The microphone is blocked. Click the lock icon in the address bar and allow it.'; });
